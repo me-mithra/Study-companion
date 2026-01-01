@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Weekly Schedule</h1>
+<p>Plan your week here.</p>
+
+<div class="glass-card">
+    <!-- Simple placeholder list for now since backend route just fetches all items -->
+    {% if not items %}
+    <p>No schedule items yet.</p>
+    {% endif %}
+
+    <ul style="list-style: none; padding: 0;">
+        {% for item in items %}
+        <li style="border-bottom: 1px solid rgba(0,0,0,0.1); padding: 1rem 0;">
+            <strong>{{ item.scheduled_time.strftime('%A, %H:%M') }}</strong> - {{ item.title }}
+            <br>
+            <span style="color: #666;">{{ item.description }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <button class="btn btn-primary" style="margin-top: 1rem;">+ Add Event</button>
+</div>
+{% endblock %}

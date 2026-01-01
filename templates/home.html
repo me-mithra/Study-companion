@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>My Study Materials</h1>
+    <button class="btn btn-primary" onclick="document.getElementById('add-modal').classList.remove('hidden')">+ Add
+        New</button>
+</header>
+
+<!-- Materials Grid -->
+<div class="materials-grid"
+    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+    {% if not materials %}
+    <div class="glass-card" style="text-align: center; grid-column: 1/-1;">
+        <p>No materials yet. Add some to get started!</p>
+    </div>
+    {% endif %}
+
+    {% for m in materials %}
+    <div class="glass-card" style="padding: 1.5rem; transition: transform 0.2s;">
+        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--secondary-color); font-weight: bold;">{{
+            m.material_type }}</span>
+        <h3 style="margin: 0.5rem 0;">{{ m.title }}</h3>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Added on {{ m.created_at.strftime('%Y-%m-%d') }}
+        </p>
+
+        {% if m.material_type == 'link' or m.material_type == 'video' %}
+        <a href="{{ m.content_url }}" target="_blank" class="btn"
+            style="background: rgba(136, 176, 75, 0.2); color: var(--primary-color);">Open Link ↗</a>
+        {% elif m.material_type == 'image' %}
+        <img src="{{ m.content_url }}" alt="Study Image" style="width: 100%; border-radius: 10px; margin-top: 0.5rem;">
+        {% else %}
+        <p style="background: white; padding: 1rem; border-radius: 10px;">{{ m.content_url }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Add Modal -->
+<div id="add-modal" class="hidden"
+    style="position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px);">
+    <div class="glass-card" style="width: 100%; max-width: 500px; background: white;">
+        <h2>Add Material</h2>
+        <form action="{{ url_for('add_material') }}" method="POST">
+            <input type="text" name="title" placeholder="Title (e.g. Physics Notes)" required>
+            <select name="type">
+                <option value="link">Link/URL</option>
+                <option value="video">Video URL</option>
+                <option value="image">Image URL</option>
+                <option value="text">Just Text</option>
+            </select>
+            <textarea name="content" placeholder="Content or URL" rows="4" required></textarea>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="button" class="btn" style="background: #e0e0e0;"
+                    onclick="document.getElementById('add-modal').classList.add('hidden')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>My Progress</h1>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+    <!-- Time Card -->
+    <div class="glass-card" style="text-align: center;">
+        <h2 style="color: var(--primary-color); font-size: 3rem; margin: 0;">{{ total_hours }}</h2>
+        <p>Total Hours Studied</p>
+    </div>
+
+    <!-- Achievements Card -->
+    <div class="glass-card">
+        <h3>Achievements</h3>
+        {% if not achievements %}
+        <p>Start studying to unlock badges!</p>
+        {% endif %}
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            {% for a in achievements %}
+            <div
+                style="background: {{ 'var(--primary-color)' if a.is_unlocked else '#ccc' }}; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem;">
+                {{ a.title }}
+            </div>
+            {% endfor %}
+            <div
+                style="background: var(--primary-color); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem;">
+                🚀 First Session (Unlocked)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- History -->
+<div class="glass-card">
+    <h3>Study History</h3>
+    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid rgba(0,0,0,0.1);">
+                <th style="padding: 1rem;">Date</th>
+                <th style="padding: 1rem;">Subject</th>
+                <th style="padding: 1rem;">Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 1rem;">{{ s.session_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td style="padding: 1rem;">{{ s.subject }}</td>
+                <td style="padding: 1rem;">{{ s.duration_minutes }} mins</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

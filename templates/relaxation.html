@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div
+    style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center;">
+    <h1>Relaxation Corner</h1>
+    <p style="margin-bottom: 3rem;">Take a deep breath.</p>
+
+    <div class="glass-card" style="max-width: 600px; position: relative;">
+        <p style="font-size: 1.5rem; font-style: italic; line-height: 1.6;">"Believe you can and you're halfway there."
+        </p>
+        <p style="font-weight: bold; margin-top: 1rem;">- Theodore Roosevelt</p>
+    </div>
+
+    <button class="btn btn-primary" onclick="window.location.reload()">New Quote</button>
+</div>
+{% endblock %}
